@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Gamba Alarm",
+  "version": "1.0",
+  "description": "Notifies you when a gamba (prediction) starts in your open Twitch stream.",
+  "permissions": [
+    "notifications",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.twitch.tv/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "*://*.twitch.tv/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon48.png"
+    }
+  },
+  "icons": {
+    "48": "icon48.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js", "worker.js"],
+      "matches": ["*://*.twitch.tv/*"]
+    }
+  ]
+}
